@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Cloudy</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #b9e8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body:before {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            top: -170px;
+            right: -120px;
+        }
+
+        .cloud {
+            position: absolute;
+            color: rgba(255, 255, 255, .72);
+            font-size: 75px;
+            letter-spacing: -28px
+        }
+
+        .cloud.one {
+            top: 15px;
+            left: 10px
+        }
+
+        .cloud.two {
+            bottom: 15px;
+            right: 5px
+        }
+
+        .card {
+            width: min(410px, 92%);
+            background: #fff;
+            border-radius: 28px;
+            padding: 30px 42px 34px;
+            box-shadow: 0 18px 50px rgba(65, 130, 150, .18);
+            position: relative;
+            z-index: 2;
+        }
+
+        .decoration {
+            text-align: center;
+            font-size: 55px;
+            margin-bottom: 2px
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 8px
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 25px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #777;
+            margin: 0 0 7px 2px
+        }
+
+        input {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid #cfcfcf;
+            padding: 11px 2px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 19px;
+            background: transparent;
+        }
+
+        input:focus {
+            border-bottom: 2px solid #a9dff0
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 1px solid #222;
+            background: #ddd;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            margin-top: 3px;
+        }
+
+        button:hover {
+            background: #b9e8f8;
+            transform: translateY(-2px)
+        }
+
+        .message {
+            text-align: center;
+            font-size: 13px;
+            min-height: 18px;
+            margin: 2px 0 8px;
+            color: #d64b4b
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 13px
+        }
+
+        .link a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cloud one">☁ ☁</div>
+    <div class="cloud two">☁ ☁</div>
+
+    <main class="card">
+        <div class="decoration">🌿</div>
+        <h1>Sign Up</h1>
+        <p class="subtitle">Create an account, it's free ♡</p>
+
+        <form id="signupForm">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Create a password" minlength="6" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" type="password" placeholder="Confirm your password" minlength="6" required>
+
+            <div class="message" id="message"></div>
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p class="link">Already have an account? <a href="login.html">Log In</a></p>
+    </main>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const message = document.getElementById("message");
+
+            if (password !== confirmPassword) {
+                message.textContent = "Passwords do not match.";
+                return;
+            }
+
+            localStorage.setItem("userEmail", email);
+            localStorage.setItem("userPassword", password);
+            localStorage.setItem("isLoggedIn", "false");
+
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+
+</html>

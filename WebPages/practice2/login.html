@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Login ♡</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Nunito', sans-serif;
+            background: #f7f3ff;
+            overflow: hidden;
+            color: #4d465b;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        /* pastel blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: .75;
+        }
+
+        .blob.one {
+            width: 320px;
+            height: 320px;
+            background: #e3f7ff;
+            top: -120px;
+            left: -90px;
+        }
+
+        .blob.two {
+            width: 300px;
+            height: 300px;
+            background: #ffe9f3;
+            right: -100px;
+            bottom: -120px;
+        }
+
+        .blob.three {
+            width: 90px;
+            height: 90px;
+            background: #fff2c9;
+            right: 16%;
+            top: 9%;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #d6c6ff;
+            font-size: 25px;
+            z-index: 1;
+        }
+
+        .s1 {
+            top: 16%;
+            left: 10%
+        }
+
+        .s2 {
+            right: 11%;
+            top: 28%;
+            color: #ffd4e6
+        }
+
+        .s3 {
+            left: 14%;
+            bottom: 14%;
+            color: #bdeafa
+        }
+
+        .s4 {
+            right: 19%;
+            bottom: 13%;
+            color: #ffe29a
+        }
+
+        .container {
+            width: min(1000px, 100%);
+            min-height: 620px;
+            background: rgba(255, 255, 255, .82);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, .9);
+            border-radius: 38px;
+            box-shadow: 0 25px 70px rgba(120, 105, 155, .16);
+            display: grid;
+            grid-template-columns: 48% 52%;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* cartoon side */
+        .cute-side {
+            background: linear-gradient(145deg, #dff7ff, #eaf3ff 55%, #f9eaff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 35px;
+            overflow: hidden;
+        }
+
+        .cute-side:before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 110px;
+            background: rgba(255, 255, 255, .65);
+            border-radius: 50%;
+            bottom: -40px;
+            left: -30px;
+            transform: rotate(-8deg);
+        }
+
+        .cute-side h2 {
+            position: absolute;
+            top: 43px;
+            left: 45px;
+            font-family: 'Baloo 2', cursive;
+            font-size: 29px;
+            color: #625b73;
+            line-height: 1.05;
+        }
+
+        .cute-side h2 span {
+            color: #a998ed;
+        }
+
+        .scene {
+            width: 300px;
+            height: 340px;
+            position: relative;
+            margin-top: 35px;
+        }
+
+        /* cute bunny */
+        .bunny {
+            position: absolute;
+            width: 160px;
+            height: 185px;
+            left: 70px;
+            bottom: 38px;
+        }
+
+        .ear {
+            position: absolute;
+            width: 48px;
+            height: 105px;
+            background: #fff;
+            border: 3px solid #6c6680;
+            border-radius: 50% 50% 42% 42%;
+            top: -52px;
+            z-index: 0;
+        }
+
+        .ear:after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 72px;
+            background: #ffd9e8;
+            border-radius: 50%;
+            left: 10px;
+            top: 13px;
+        }
+
+        .ear.left {
+            left: 22px;
+            transform: rotate(-12deg)
+        }
+
+        .ear.right {
+            right: 22px;
+            transform: rotate(12deg)
+        }
+
+        .head {
+            width: 150px;
+            height: 125px;
+            position: absolute;
+            left: 5px;
+            top: 25px;
+            background: #fff;
+            border: 3px solid #6c6680;
+            border-radius: 48% 48% 45% 45%;
+            z-index: 2;
+        }
+
+        .eye {
+            width: 13px;
+            height: 17px;
+            background: #514b61;
+            border-radius: 50%;
+            position: absolute;
+            top: 48px;
+        }
+
+        .eye.left {
+            left: 40px
+        }
+
+        .eye.right {
+            right: 40px
+        }
+
+        .eye:after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+        }
+
+        .nose {
+            position: absolute;
+            top: 69px;
+            left: 68px;
+            width: 14px;
+            height: 11px;
+            background: #f2a9bf;
+            border-radius: 50% 50% 45% 45%;
+        }
+
+        .mouth {
+            position: absolute;
+            width: 25px;
+            height: 13px;
+            border-bottom: 2px solid #6c6680;
+            border-radius: 0 0 50% 50%;
+            top: 78px;
+            left: 62px;
+        }
+
+        .cheek {
+            position: absolute;
+            width: 27px;
+            height: 14px;
+            background: #ffd9e5;
+            border-radius: 50%;
+            top: 70px;
+            opacity: .75;
+        }
+
+        .cheek.left {
+            left: 13px
+        }
+
+        .cheek.right {
+            right: 13px
+        }
+
+        .body {
+            position: absolute;
+            width: 105px;
+            height: 78px;
+            background: #b9eafa;
+            border: 3px solid #6c6680;
+            border-radius: 50% 50% 42% 42%;
+            bottom: 0;
+            left: 28px;
+            z-index: 1;
+        }
+
+        .belly {
+            width: 55px;
+            height: 43px;
+            background: #e8faff;
+            border-radius: 50%;
+            position: absolute;
+            left: 22px;
+            top: 15px;
+        }
+
+        .paw {
+            position: absolute;
+            width: 37px;
+            height: 25px;
+            background: #fff;
+            border: 3px solid #6c6680;
+            border-radius: 50%;
+            bottom: 8px;
+            z-index: 3;
+        }
+
+        .paw.left {
+            left: 8px;
+            transform: rotate(18deg)
+        }
+
+        .paw.right {
+            right: 8px;
+            transform: rotate(-18deg)
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 33px;
+            z-index: 4;
+        }
+
+        .flower.one {
+            left: 8px;
+            bottom: 8px;
+            transform: rotate(-15deg)
+        }
+
+        .flower.two {
+            right: 0;
+            bottom: 40px;
+            font-size: 25px;
+            transform: rotate(15deg)
+        }
+
+        .cloud {
+            position: absolute;
+            width: 95px;
+            height: 34px;
+            background: white;
+            border-radius: 30px;
+            opacity: .75;
+            right: 0;
+            top: 60px;
+        }
+
+        .cloud:before,
+        .cloud:after {
+            content: "";
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud:before {
+            width: 43px;
+            height: 43px;
+            left: 16px;
+            top: -19px
+        }
+
+        .cloud:after {
+            width: 32px;
+            height: 32px;
+            right: 15px;
+            top: -13px
+        }
+
+        /* form */
+        .form-side {
+            padding: 65px 72px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(255, 255, 255, .74);
+        }
+
+        .tiny {
+            font-size: 12px;
+            font-weight: 800;
+            color: #aa9acb;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Baloo 2', cursive;
+            font-size: 45px;
+            line-height: 1;
+            color: #4c4658;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9991a6;
+            font-size: 14px;
+            margin-bottom: 34px;
+        }
+
+        .field {
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: #696176;
+            margin: 0 0 8px 5px;
+        }
+
+        input {
+            width: 100%;
+            height: 49px;
+            border: 2px solid #eee9f4;
+            border-radius: 17px;
+            padding: 0 17px;
+            outline: none;
+            background: #fff;
+            color: #514a60;
+            font-family: 'Nunito', sans-serif;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        input:focus {
+            border-color: #c9bdf0;
+            box-shadow: 0 0 0 4px #f1edff;
+        }
+
+        button {
+            width: 100%;
+            height: 51px;
+            border: 0;
+            border-radius: 18px;
+            background: #b9a8ee;
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 9px 20px rgba(170, 151, 224, .28);
+            transition: .2s;
+            margin-top: 4px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            background: #a996e8;
+            box-shadow: 0 12px 25px rgba(170, 151, 224, .35);
+        }
+
+        .bottom {
+            text-align: center;
+            color: #9b94a5;
+            font-size: 13px;
+            margin-top: 24px;
+        }
+
+        .bottom a {
+            color: #8875c8;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .bottom a:hover {
+            text-decoration: underline
+        }
+
+        @media(max-width:800px) {
+            body {
+                overflow: auto
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                margin: 20px 0;
+            }
+
+            .cute-side {
+                min-height: 350px
+            }
+
+            .cute-side h2 {
+                left: 30px
+            }
+
+            .form-side {
+                padding: 48px 35px
+            }
+        }
+
+        @media(max-width:430px) {
+            .page {
+                padding: 15px
+            }
+
+            .cute-side {
+                min-height: 320px
+            }
+
+            .scene {
+                transform: scale(.83)
+            }
+
+            .form-side {
+                padding: 42px 25px
+            }
+
+            h1 {
+                font-size: 39px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+        <div class="blob three"></div>
+
+        <div class="sparkle s1">✦</div>
+        <div class="sparkle s2">♡</div>
+        <div class="sparkle s3">✦</div>
+        <div class="sparkle s4">♡</div>
+
+        <main class="container">
+
+            <section class="cute-side">
+                <h2>Welcome to<br><span>your happy place ♡</span></h2>
+
+                <div class="scene">
+                    <div class="cloud"></div>
+
+                    <div class="bunny">
+                        <div class="ear left"></div>
+                        <div class="ear right"></div>
+
+                        <div class="head">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                            <div class="cheek left"></div>
+                            <div class="cheek right"></div>
+                            <div class="nose"></div>
+                            <div class="mouth"></div>
+                        </div>
+
+                        <div class="body">
+                            <div class="belly"></div>
+                        </div>
+
+                        <div class="paw left"></div>
+                        <div class="paw right"></div>
+                    </div>
+
+                    <div class="flower one">🌷</div>
+                    <div class="flower two">🌼</div>
+                </div>
+            </section>
+
+            <section class="form-side">
+                <div class="tiny">Hello again ✨</div>
+                <h1>Let's get cozy!</h1>
+                <p class="subtitle">Sign in and come back to your little world.</p>
+
+                <form action="home.html" method="get">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Your secret password"
+                            required>
+                    </div>
+
+                    <button type="submit">Log in ♡</button>
+                </form>
+
+                <p class="bottom">
+                    Don't have an account?
+                    <a href="sign_up.html">Create one ✨</a>
+                </p>
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>

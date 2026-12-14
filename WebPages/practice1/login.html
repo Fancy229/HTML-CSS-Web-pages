@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login </title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #b9e8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body:before {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .18);
+            top: -170px;
+            left: -120px;
+        }
+
+        body:after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 120px;
+            border-radius: 50%;
+            border-bottom: 28px solid rgba(255, 255, 255, .35);
+            bottom: -55px;
+            right: -35px;
+            transform: rotate(12deg);
+        }
+
+        .cloud {
+            position: absolute;
+            color: rgba(255, 255, 255, .72);
+            font-size: 80px;
+            letter-spacing: -28px
+        }
+
+        .cloud.one {
+            top: 20px;
+            left: 20px
+        }
+
+        .cloud.two {
+            bottom: 20px;
+            right: 10px;
+            font-size: 65px
+        }
+
+        .card {
+            width: min(410px, 92%);
+            background: #fff;
+            border-radius: 28px;
+            padding: 42px 42px 36px;
+            box-shadow: 0 18px 50px rgba(65, 130, 150, .18);
+            position: relative;
+            z-index: 2;
+        }
+
+        .leaf {
+            font-size: 52px;
+            text-align: center;
+            margin-bottom: 12px
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 8px
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 34px
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: #777;
+            margin: 0 0 8px 2px
+        }
+
+        input {
+            width: 100%;
+            border: 0;
+            border-bottom: 1px solid #cfcfcf;
+            padding: 12px 2px;
+            font-size: 15px;
+            outline: none;
+            margin-bottom: 24px;
+            background: transparent;
+        }
+
+        input:focus {
+            border-bottom: 2px solid #a9dff0
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            border: 1px solid #222;
+            background: #b9e8f8;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .08)
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 22px;
+            color: #777;
+            font-size: 13px
+        }
+
+        .link a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none
+        }
+
+        .error {
+            color: #d64b4b;
+            font-size: 13px;
+            text-align: center;
+            min-height: 18px;
+            margin-bottom: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cloud one">☁ ☁</div>
+    <div class="cloud two">☁ ☁</div>
+
+    <main class="card">
+        <div class="leaf">🌿</div>
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Log in to continue your little journey ✨</p>
+
+        <form id="loginForm">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter your password" required>
+
+            <div class="error" id="error"></div>
+            <button type="submit">Log In</button>
+        </form>
+
+        <p class="link">Don't have an account? <a href="sign_up.html">Sign Up</a></p>
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const error = document.getElementById("error");
+
+            const savedEmail = localStorage.getItem("userEmail");
+            const savedPassword = localStorage.getItem("userPassword");
+
+            if (!savedEmail) {
+                error.textContent = "No account found. Please sign up first.";
+                return;
+            }
+
+            if (email === savedEmail && password === savedPassword) {
+                localStorage.setItem("isLoggedIn", "true");
+                window.location.href = "home.html";
+            } else {
+                error.textContent = "Incorrect email or password.";
+            }
+        });
+    </script>
+</body>
+
+</html>
